@@ -17,9 +17,10 @@ namespace PruebaAPI.Data
         {
             base.OnModelCreating(modelBuilder);
             modelBuilder.Entity<Tabla1>().HasData(
-                new Tabla1 { Id = 1, Nombre = "Juan", Apellido = "Pérez" },
-                new Tabla1 { Id = 2, Nombre = "María", Apellido = "Gómez" },
-                new Tabla1 { Id = 3, Nombre = "Carlos", Apellido = "López" }
+                new Tabla1 { Id = 1, Nombre = "Juan", Apellido = "Pérez", Cantidad = 5, Descripcion = "Descripción 1" },
+                new Tabla1 { Id = 2, Nombre = "María", Apellido = "Gómez", Cantidad = 10, Descripcion = "Descripción 2" },
+                new Tabla1 { Id = 3, Nombre = "Carlos", Apellido = "López", Cantidad = 15, Descripcion = "Descripción 3" }
+
             );
 
 

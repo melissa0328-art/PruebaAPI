@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
 using PruebaAPI.Data;
 using PruebaAPI.Models;
 
@@ -42,8 +43,14 @@ namespace PruebaAPI.Controllers
 
         // PUT api/<UsuariosController>/5
         [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
+        public async Task<ActionResult> Put(int id, [FromBody] Usuarios model)
         {
+            if (id != model.Id) return BadRequest();
+            var exists = await _db.Usuarios.AnyAsync(x => x.Id == id);
+            if (!exists) return NotFound();
+            _db.Entry(model).State = EntityState.Modified;
+            await _db.SaveChangesAsync();
+            return NoContent();
         }
 
         // DELETE api/<UsuariosController>/5

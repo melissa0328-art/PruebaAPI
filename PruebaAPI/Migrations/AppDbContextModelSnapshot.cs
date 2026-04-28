@@ -26,6 +26,13 @@ namespace PruebaAPI.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("Cantidad")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Nombre")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -39,18 +46,24 @@ namespace PruebaAPI.Migrations
                         {
                             Id = 1,
                             Apellido = "Pérez",
+                            Cantidad = 5,
+                            Descripcion = "Descripción 1",
                             Nombre = "Juan"
                         },
                         new
                         {
                             Id = 2,
                             Apellido = "Gómez",
+                            Cantidad = 10,
+                            Descripcion = "Descripción 2",
                             Nombre = "María"
                         },
                         new
                         {
                             Id = 3,
                             Apellido = "López",
+                            Cantidad = 15,
+                            Descripcion = "Descripción 3",
                             Nombre = "Carlos"
                         });
                 });
